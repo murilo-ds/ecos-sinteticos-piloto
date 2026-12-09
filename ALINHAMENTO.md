@@ -138,14 +138,11 @@ entram os arquivos listados no README.
 1. **Confirmação escrita da orientadora** para a via (b), se um dia
    quiser publicar resultados das 5 vozes. A via (a) não depende
    disto.
-2. **Licença MIT.** O arquivo `LICENSE` é um rascunho. Confirmar se
-   quer MIT mesmo (cobre código e documentação, não dados de voz).
+2. **Licença MIT.** Confirmada pelo Murilo em 09/12/2026: MIT para código e documentação apenas, não dados de voz.
 3. **IDs neutros.** `speaker_01` a `speaker_05` substituem os códigos
    originais. Confirmar que nenhum material externo (pastas locais,
    anotações) ainda usa os códigos antigos com iniciais.
 4. **Divergências restantes** (lista acima, itens 1 a 9): manter o
    piloto como está e alinhar só no estudo formal, ou continuar
    aproximando o piloto (por exemplo, implementar os baselines)?
-5. **Publicação da via (a).** Nada foi publicado, nenhum fork foi
-   feito e nenhum login foi pedido. Publicar só após a revisão do
-   Murilo deste material.
+5. **Publicação da via (a).** Publicada em 09/12/2026, após revisão do Murilo: repositório público murilo-ds/ecos-sinteticos-piloto, código apenas, 18 arquivos, sem dados de participantes.
