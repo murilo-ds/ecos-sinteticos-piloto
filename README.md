@@ -149,7 +149,7 @@ desempenho, e as funções puras de `src/common.py`.
 
 ## Licença
 
-MIT (ver `LICENSE`). A licença cobre código e documentação, não dados
+MIT (em `LICENSE`). A licença cobre código e documentação, não dados
 de voz nem modelos treinados com voz de participantes.
 
 ## Autor
