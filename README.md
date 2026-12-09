@@ -38,7 +38,7 @@ sintéticos inventados.
   agregação por frase do formal (média das janelas da mesma frase)
   não pode ser aplicada aqui.
 
-## Ética e privacidade - ler antes de publicar qualquer resultado
+## Ética e privacidade
 
 - O estudo formal só começa após parecer final do CEP/UEPB (Comitê
   de Ética em Pesquisa). O pré-projeto já foi submetido ao CEP/UEPB
@@ -67,12 +67,11 @@ sintéticos inventados.
   cinco anos após o término do estudo.
 - Os códigos de participante do piloto original pareciam conter iniciais
   e foram substituídos por IDs neutros (`speaker_01` a `speaker_05`).
-  Não use nomes, iniciais, cidade ou qualquer identificador no nome
-  de arquivos, pastas ou resultados.
-- **Não suba áudio nem modelo treinado para este repositório**, mesmo
-  que o `.gitignore` deixe passar algum arquivo por engano. Antes de
-  publicar qualquer resultado, confirme com a orientadora o que pode
-  ser divulgado.
+  Arquivos, pastas e resultados usam só esses IDs, sem nomes,
+  iniciais, cidade ou qualquer outro identificador.
+- Áudio e modelo treinado não entram neste repositório. Resultado só
+  entra após confirmação escrita da orientadora sobre o que pode ser
+  divulgado.
 
 ## Pipeline do piloto
 
