@@ -22,7 +22,7 @@ Saída (local, NÃO versionada): por locutor, WAV 16 kHz real e
 clonado, versões com simulação de compressão e espectrogramas
 comparativos. Os espectrogramas derivam de voz real e são
 representações potencialmente reidentificáveis: material de
-trabalho local, não publicar nem commitar (o `.gitignore`
+trabalho local, fora do versionamento (o `.gitignore`
 bloqueia `*.png`). Este repositório é publicado como código
 apenas: nenhum áudio, espectrograma ou resultado medido entra
 nele.

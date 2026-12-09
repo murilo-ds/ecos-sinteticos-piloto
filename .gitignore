@@ -6,7 +6,7 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Áudio e dados de participantes - NUNCA versionar
+# Áudio e dados de participantes - fora do versionamento
 *.wav
 *.ogg
 *.mp3
@@ -28,15 +28,14 @@ resultados/
 *.ckpt
 
 # Espectrogramas e figuras geradas (representações potencialmente
-# reidentificáveis - não publicar sem autorização específica)
+# reidentificáveis)
 *.png
 *.jpg
 *.jpeg
 docs/*.png
 docs/*.jpg
 
-# Resultados e métricas locais (gerar de novo a cada execução;
-# só publicar agregados não identificáveis após revisão)
+# Resultados e métricas locais (gerados a cada execução)
 metricas_*.json
 resultados_*.json
 

@@ -5,8 +5,8 @@ Uso: python utils/converter_audio.py --entrada audio.mp3 --saida audio.wav
 
 Com --normalizar, aplica a normalização de amplitude por regra fixa
 (pico 0,9, sem saturação), a mesma do passo 1. Nenhum arquivo é fixo
-no código. O arquivo de saída é local e não deve ser commitado se
-derivar de voz real.
+no código. O arquivo de saída é local e fica fora do versionamento
+quando deriva de voz real.
 """
 
 import argparse

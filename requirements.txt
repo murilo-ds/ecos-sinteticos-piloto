@@ -1,6 +1,6 @@
-# Versões mínimas (não é um lock). Testar com `pip install -r requirements.txt`.
-# Se alguma versão mínima falhar no ambiente, registrar a versão efetiva
-# usada antes de publicar resultados. O teste smoke e o exemplo sintético
+# Versões mínimas (não é um lock). Instalação: `pip install -r requirements.txt`.
+# A versão efetiva de cada execução é a instalada no ambiente; quando uma
+# versão mínima falha, ela é a que vale para reproduzir os resultados. O teste smoke e o exemplo sintético
 # só precisam de numpy; torch/librosa/matplotlib/soundfile só são
 # necessários para rodar o pipeline com áudio real (local, fora do repo).
 torch>=2.0

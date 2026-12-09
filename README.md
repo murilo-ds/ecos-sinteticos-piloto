@@ -27,8 +27,7 @@ sintéticos inventados.
   primária, AdamW lr 1e-4 com early stopping. Ver `ALINHAMENTO.md`
   para a comparação completa com o projeto formal.
 - A compressão aqui é uma **simulação com codecs via FFmpeg**. Não é
-  o fluxo real de nenhum aplicativo de mensagens e não deve ser
-  apresentada como equivalente a ele. O projeto formal diz o mesmo:
+  o fluxo real de nenhum aplicativo de mensagens. O projeto formal diz o mesmo:
   a simulação não equivale à reprodução integral do fluxo de
   qualquer aplicativo.
 - A métrica primária é a EER (Equal Error Rate), com a classe positiva
@@ -129,12 +128,11 @@ Nomes esperados, com IDs neutros: `speaker_01_real.*` e
 `speaker_01_clonado.*` (a extensão de origem é detectada
 automaticamente; o piloto original misturava `.mp4`, `.ogg` e `.mp3`).
 
-Use `python <script> --help` para ver todos os parâmetros. Nenhum
+Todos os parâmetros estão em `python <script> --help`. Nenhum
 script roda só por ser importado: todos têm `if __name__ == "__main__"`.
 
-Para rodar os 5 folds de validação por locutor, ver
-`utils/listar_folds.py` e passar os locutores de cada fold para os
-passos 2 e 3 com `--treino` e `--val`.
+Os 5 folds estão em `utils/listar_folds.py`; os locutores de cada fold
+vão para os passos 2 e 3 com `--treino` e `--val`.
 
 ## Testes
 

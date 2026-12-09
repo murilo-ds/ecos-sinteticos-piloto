@@ -8,8 +8,8 @@ CQT fmin 65,4 Hz, 24 bins/oitava, 166 bins.
 
 A imagem gerada deriva de voz quando a entrada é voz, e é uma
 representação potencialmente reidentificável: uso local apenas.
-Não publicar nem commitar espectrogramas de voz real (o `.gitignore`
-bloqueia `*.png`). Para exemplos na documentação, usar dado
+Espectrogramas de voz real ficam fora do versionamento (o `.gitignore`
+bloqueia `*.png`). Exemplos na documentação usam dado
 sintético/genérico, nunca voz real.
 """
 

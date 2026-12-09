@@ -15,17 +15,18 @@ Alinhado ao projeto formal (seção 8.10):
   agregação por frase do formal (média das janelas da mesma
   frase) não pode ser aplicada neste piloto; ver ALINHAMENTO.md.
 
-Atenção: neste piloto o conjunto de validação é usado tanto
-para o early stopping quanto para a escolha do limiar. No
-formal, validação (~8 locutores) e teste (~8 locutores) são
-conjuntos separados, e o limiar é fixado na validação antes do
-teste. Não ler a EER de validação daqui como EER de teste.
+Neste piloto, o conjunto de validação serve tanto para o early
+stopping quanto para a escolha do limiar. No formal, validação
+(~8 locutores) e teste (~8 locutores) são conjuntos separados,
+e o limiar é fixado na validação antes do teste. A EER de
+validação deste piloto não equivale à EER de teste.
 
 Toda execução registra métricas em JSON (--metricas). O arquivo
 de métricas é local e não versionado (`.gitignore`): nenhum
 número medido nas vozes do piloto entra no repositório, que é
-publicado como código apenas. O modelo salvo (.pth) é local e
-não versionado: foi treinado com vozes e não pode ser publicado.
+publicado como código apenas. O modelo salvo (.pth) foi treinado
+com vozes: é local, fora do versionamento, e não faz parte do
+repositório.
 """
 
 import argparse
@@ -99,10 +100,11 @@ def main():
                     help="Representação usada (formal: mel e cqt, "
                          "com as mesmas partições)")
     ap.add_argument("--saida-modelo", default="resnet18_piloto.pth",
-                    help="Arquivo do modelo (local, não versionar)")
+                    help="Arquivo do modelo (local, fora do "
+                         "versionamento)")
     ap.add_argument("--metricas", default="metricas_treino.json",
                     help="Arquivo JSON com as métricas medidas (local, "
-                         "não versionar)")
+                         "fora do versionamento)")
     ap.add_argument("--epocas-max", type=int, default=EPOCAS_MAX_FORMAL)
     ap.add_argument("--paciencia", type=int,
                     default=PACIENCIA_EARLY_STOPPING,
@@ -214,8 +216,8 @@ def main():
                 "historico": historico}
     with open(args.metricas, "w", encoding="utf-8") as f:
         json.dump(metricas, f, indent=2, ensure_ascii=False)
-    print("Modelo salvo em %s; metricas em %s (arquivo local, nao "
-          "versionar)" % (args.saida_modelo, args.metricas))
+    print("Modelo salvo em %s; metricas em %s (arquivo local, fora "
+          "do versionamento)" % (args.saida_modelo, args.metricas))
 
 
 if __name__ == "__main__":

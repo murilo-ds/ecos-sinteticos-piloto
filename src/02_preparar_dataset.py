@@ -17,8 +17,7 @@ em `<saida>/<representacao>/<treino|val>/<real|clonado>/`, com um
 locutores, gerador de síntese e semente.
 
 As imagens geradas derivam de voz real e são representações
-potencialmente reidentificáveis: material local, não publicar nem
-commitar (o `.gitignore` bloqueia `dataset_*` e `*.png`). Este
+potencialmente reidentificáveis: material local, fora do versionamento (o `.gitignore` bloqueia `dataset_*` e `*.png`). Este
 repositório é publicado como código apenas.
 """
 

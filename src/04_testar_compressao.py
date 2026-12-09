@@ -19,8 +19,8 @@ Alinhado ao projeto formal (seções 8.8 e 8.11):
   locutores por capital. Ver `common.bootstrap_ic_eer` e
   ALINHAMENTO.md.
 
-O modelo avaliado (.pth) foi treinado com vozes: é local, não
-versionado e não pode ser publicado. O JSON de resultado é
+O modelo avaliado (.pth) foi treinado com vozes: é local, fora do
+versionamento, e não faz parte do repositório. O JSON de resultado é
 local e não versionado (`.gitignore`): nenhum número medido
 nas vozes do piloto entra no repositório, que é publicado
 como código apenas.
@@ -136,7 +136,7 @@ def main():
                     help="Prefixo neutro das fatias (sem identificadores)")
     ap.add_argument("--resultado", default=None,
                     help="Arquivo JSON com o resultado medido (local, "
-                         "não versionar). Padrão: "
+                         "fora do versionamento). Padrão: "
                          "resultados_compressao_<codec><bitrate>.json")
     ap.add_argument("--referencia-json", default=None,
                     help="JSON medido com 'eer_sem_compressao' (e "
@@ -190,8 +190,8 @@ def main():
         "resultados_compressao_%s%s.json" % (args.codec, args.bitrate)
     with open(caminho_resultado, "w", encoding="utf-8") as f:
         json.dump(resultado, f, indent=2, ensure_ascii=False)
-    print("Resultado medido salvo em %s (arquivo local, nao "
-          "versionar)" % caminho_resultado)
+    print("Resultado medido salvo em %s (arquivo local, fora do "
+          "versionamento)" % caminho_resultado)
 
 
 if __name__ == "__main__":

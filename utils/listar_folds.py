@@ -8,8 +8,8 @@ protocolo formal usa 5 folds agrupados por locutor com ~8 locutores
 no teste e ~8 na validação por rodada, de 40 participantes. O piloto
 tem 5 vozes, então cada fold é leave-one-speaker-out (teste com 1
 locutor, validação com 1 locutor diferente, treino com os 3
-restantes). Para rodar um fold, passar os locutores de treino e
-validação dele para os passos 2 e 3 com --treino e --val.
+restantes). Cada fold roda com os locutores de treino e validação
+dele nos passos 2 e 3, com --treino e --val.
 """
 
 import argparse

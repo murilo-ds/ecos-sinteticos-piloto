@@ -117,9 +117,9 @@ def normalizar_amplitude(y, pico_alvo=0.9):
 
     Regra: escalar o sinal para que o pico absoluto seja 0,9, sem
     cortar (clip) amostras. Silêncio (pico 0) volta inalterado.
-    Estatísticas de corpus, quando existirem, devem ser estimadas
-    só nos dados de treinamento (formal, seção 8.8); esta regra
-    por arquivo não usa estatísticas do corpus.
+    Estatísticas de corpus, quando existirem, são estimadas só nos
+    dados de treinamento (formal, seção 8.8); esta regra por arquivo
+    não usa estatísticas do corpus.
     """
     y = np.asarray(y, dtype=float)
     pico = float(np.max(np.abs(y))) if y.size else 0.0
@@ -144,9 +144,9 @@ def montar_comando_aac(entrada, saida, bitrate="16k"):
     Usa o codificador AAC nativo do FFmpeg. O projeto formal pede
     o codificador AAC de melhor qualidade disponível no ambiente
     (libfdk_aac, quando habilitado) ou o registro explícito da
-    limitação do codificador nativo, sobretudo a 16 kbps. Se o
-    ambiente tiver libfdk_aac, trocar "aac" por "libfdk_aac" aqui
-    e registrar a troca antes de treinar.
+    limitação do codificador nativo, sobretudo a 16 kbps. Com
+    libfdk_aac habilitado no ambiente, o codificador a usar é
+    "libfdk_aac"; o formal pede que essa troca seja registrada.
     """
     return ["ffmpeg", "-i", entrada, "-ac", "1", "-c:a", "aac",
             "-b:a", bitrate, saida, "-y"]
@@ -167,8 +167,8 @@ def encontrar_audio(pasta, speaker_id, papel):
 
     papel é "real" ou "clonado". A extensão de origem é detectada
     (o piloto original misturava .mp4, .ogg e .mp3). Retorna None
-    se não houver arquivo. Mais de um arquivo é erro: ambiguidade
-    de origem não pode ser resolvida silenciosamente.
+    se não houver arquivo. Mais de um arquivo é erro, porque a
+    origem fica ambígua.
     """
     padrao = os.path.join(pasta, "%s_%s.*" % (speaker_id, papel))
     achados = sorted(p for p in glob.glob(padrao)
@@ -194,7 +194,7 @@ def folds_por_locutor(locutores, n_folds=5):
     locutor, validação com 1 locutor diferente, treino com os 3
     restantes. Nenhuma janela, frase ou versão de um locutor
     vaza para outro fold. Não é o protocolo de 40 locutores do
-    formal; é a adaptação honesta dele para 5 vozes.
+    formal; é a adaptação dele para 5 vozes.
     """
     locutores = list(locutores)
     if n_folds != len(locutores):
@@ -280,8 +280,8 @@ def calcular_eer(pontuacoes, rotulos):
 def metricas_classificacao(pontuacoes, rotulos, limiar):
     """Sensibilidade, especificidade, acurácia e confusão.
 
-    Sintético é a classe positiva. O limiar deve ser definido na
-    validação e fixado antes do teste (formal, seção 8.11).
+    Sintético é a classe positiva. No formal (seção 8.11), o limiar
+    é definido na validação e fixado antes do teste.
     """
     pontuacoes = np.asarray(pontuacoes, dtype=float)
     rotulos = np.asarray(rotulos, dtype=int)
@@ -306,9 +306,8 @@ def bootstrap_ic_eer(pontuacoes_por_locutor, n_repeticoes=1000,
     pontuações da pessoa. Retorna (limite_inferior, limite_superior,
     n_repeticoes_validas). Com poucos locutores o intervalo é
     instável: o piloto tem 5 vozes, o formal usa 20 por capital,
-    então o IC do piloto não deve ser apresentado como o IC do
-    formal. Se nenhuma reamostragem for válida, retorna
-    (None, None, 0).
+    então o IC do piloto não equivale ao IC do formal. Se nenhuma
+    reamostragem for válida, retorna (None, None, 0).
     """
     locutores = list(pontuacoes_por_locutor.keys())
     if len(locutores) < 2:

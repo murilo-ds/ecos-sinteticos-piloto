@@ -13,7 +13,6 @@ python exemplos/exemplo_metricas_sinteticas.py
 ```
 
 Nenhum exemplo desta pasta usa voz real, espectrograma de voz real
-ou resultado medido nas vozes do piloto. É assim de propósito: o
-repositório é publicado como código apenas, e resultados com
-participantes só entram depois da confirmação escrita da
-orientadora (ver o README principal).
+ou resultado medido nas vozes do piloto. O repositório é publicado
+como código apenas, e resultados com participantes só entram depois
+da confirmação escrita da orientadora (ver o README principal).
