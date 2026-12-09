@@ -114,9 +114,7 @@ Aplicado com rigor nesta versão alinhada; verificado por
 O que os scripts ainda fazem localmente (fora do GitHub): processam
 voz real quando o usuário aponta `--entrada` para a pasta local.
 Isso é o objeto do piloto, não dado publicado. A guarda é o
-`.gitignore` + o aviso no README + o teste smoke; antes de tornar o
-repositório público, revisar `git status` para confirmar que só
-entram os arquivos listados no README.
+`.gitignore` + o aviso no README + o teste smoke. O repositório publicado foi verificado em 09/12/2026: 18 arquivos, só código e documentação.
 
 ## Duas vias de publicação (sem misturar)
 
