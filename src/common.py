@@ -44,7 +44,7 @@ N_MELS_FORMAL = 80
 FMAX_FORMAL = 8000
 FMIN_CQT = 65.41  # C2
 BINS_POR_OITAVA_CQT = 24
-N_BINS_CQT = 166  # maior valor com fmax < 8 kHz (ver teste smoke)
+N_BINS_CQT = 166  # maior valor com fmax < 8 kHz (conforme o teste smoke)
 
 # --- Segmentação (projeto formal, seção 8.8) ---
 JANELA_SEGUNDOS_FORMAL = 4.0

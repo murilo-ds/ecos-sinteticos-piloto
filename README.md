@@ -1,157 +1,18 @@
-# Ecos Sintéticos - piloto (pré-teste) de detecção de voz clonada
+# Exemplos
 
-Pré-teste técnico do TCC "Ecos Sintéticos", de Murilo Pereira
-(UEPB, Ciência de Dados, Campus V, João Pessoa), sob orientação de
-Regina Alice Rodrigues Araújo Costa. Nome do repositório:
-**ecos-sinteticos-piloto**.
+Os exemplos desta pasta rodam **sem nenhum áudio e sem dado humano**:
+usam apenas números sintéticos gerados no próprio script.
 
-Este repositório é publicado como **código apenas**: contém somente
-código e documentação. Não contém áudio, voz, clones, espectrogramas
-de participantes, dados de participantes, modelo treinado (`.pth`)
-nem nenhum número medido nas vozes do piloto.
-**Não há resultado validado neste repositório.** O exemplo que roda sem áudio
-(`exemplos/exemplo_metricas_sinteticas.py`) usa só números
-sintéticos inventados.
-
-## O que este piloto é - e o que não é
-
-- É um pré-teste técnico com **5 vozes**, feito antes da coleta formal.
-  Treino: 4 vozes. Validação: 1 voz inédita (ou 5 folds
-  leave-one-speaker-out, listados em `utils/listar_folds.py`).
-- **Não é** o corpus Nordeste-Spoof do projeto formal (40 participantes,
-  20 de Recife e 20 de João Pessoa, 20 frases por participante).
-- **Não é** o estudo formal: só usa síntese ElevenLabs (o projeto formal
-  prevê ElevenLabs Eleven v4 **e** Coqui TTS/XTTS, e este piloto não
-  tem dado Coqui); usa espectrogramas Mel **e** CQT, simula compressão
-  Opus **e** AAC a 16, 32 e 64 kbps, janelas de 4 s, EER como métrica
-  primária, AdamW lr 1e-4 com early stopping. A comparação completa com o
-  projeto formal está em `ALINHAMENTO.md`.
-- A compressão aqui é uma **simulação com codecs via FFmpeg**. Não é
-  o fluxo real de nenhum aplicativo de mensagens. O projeto formal diz o mesmo:
-  a simulação não equivale à reprodução integral do fluxo de
-  qualquer aplicativo.
-- A métrica primária é a EER (Equal Error Rate), com a classe positiva
-  sendo a fala sintética, além de acurácia, sensibilidade,
-  especificidade e matriz de confusão. A EER do piloto é por janela:
-  os nomes de arquivo do piloto não carregam ID de frase, então a
-  agregação por frase do formal (média das janelas da mesma frase)
-  não pode ser aplicada aqui.
-
-## Ética e privacidade
-
-- O estudo formal só começa após parecer final do CEP/UEPB (Comitê
-  de Ética em Pesquisa). O pré-projeto já foi submetido ao CEP/UEPB
-  para análise e parecer ético, e ainda não há aprovação final.
-  Coleta remota não dispensa o CEP: pesquisa com seres humanos não
-  fica isenta de avaliação ética só por ser feita à distância.
-- Sobre as 5 vozes do piloto, o autor informa que os participantes
-  assinaram um TCLE (Termo de Consentimento Livre e Esclarecido)
-  para participar desta pesquisa piloto e que ele tem autorização
-  para usar essas cinco vozes. O TCLE **não substitui** a aprovação
-  do CEP, e o consentimento para participar não é, por si só,
-  autorização para publicar resultados. Por isso, este repositório
-  publica código apenas, sem nenhum resultado das 5 vozes.
-- Duas vias, sem misturar:
-  - (a) **Código apenas (este repositório):** não envolve dado de
-    participante nem resultado medido neles, então a publicação do
-    código como software não depende de autorização do CEP.
-  - (b) **Resultados com as 5 vozes:** só entram no repositório ou
-    em qualquer divulgação após confirmação escrita da orientadora
-    Regina Alice Rodrigues Araújo Costa e, se for o caso, do CEP.
-    Em dúvida, a via (b) fica bloqueada.
-- Voz permite reidentificação. Por isso, áudios reais e sintéticos,
-  clones, perfis de clonagem e representações potencialmente
-  reidentificáveis **não são publicados para download livre**.
-- Os dados ficam sob responsabilidade da pesquisadora por, no mínimo,
-  cinco anos após o término do estudo.
-- Os códigos de participante do piloto original pareciam conter iniciais
-  e foram substituídos por IDs neutros (`speaker_01` a `speaker_05`).
-  Arquivos, pastas e resultados usam só esses IDs, sem nomes,
-  iniciais, cidade ou qualquer outro identificador.
-- Áudio e modelo treinado não entram neste repositório. Resultado só
-  entra após confirmação escrita da orientadora sobre o que pode ser
-  divulgado.
-
-## Pipeline do piloto
-
-1. `src/01_automacao_piloto.py`: converte áudios para WAV 16 kHz mono
-   PCM 16 bits, remove silêncio de início e fim por energia
-   (aproximação local do VAD do formal), normaliza a amplitude por
-   regra fixa (pico 0,9, sem saturação), simula compressão Opus e AAC
-   a 16, 32 e 64 kbps (FFmpeg, uma passagem) e gera espectrogramas
-   Mel e CQT comparativos.
-2. `src/02_preparar_dataset.py`: fatia os áudios em janelas de 4 s
-   (trechos curtos com preenchimento uniforme; resíduos menores que
-   1 s descartados) e salva espectrogramas Mel e CQT em
-   `<saida>/<representacao>/<treino|val>/<real|clonado>/`, com um
-   `dataset_info.json` local.
-3. `src/03_treinar_IA.py`: fine-tuning (transfer learning) da ResNet-18
-   em PyTorch (real vs clonado), saída binária com BCEWithLogitsLoss,
-   AdamW lr 1e-4, weight decay 1e-4, lote 16, até 50 épocas, early
-   stopping com paciência de 7 épocas na perda de validação. Registra
-   EER e acurácia de validação por época em JSON (arquivo local, não
-   versionado).
-4. `src/04_testar_compressao.py`: avalia o modelo numa condição de
-   compressão (codec + bitrate) e mede a EER. A comparação com a
-   condição sem compressão só é feita com um JSON de referência
-   medido (`--referencia-json`).
-
-Scripts auxiliares em `utils/` (conversão, espectrograma Mel/CQT,
-simulação de compressão, checagem do PyTorch, listagem dos folds
-por locutor). Exemplos sintéticos em `exemplos/` (sem áudio).
-
-## Stack
-
-Python 3.10+ · PyTorch · torchvision (ResNet-18) · librosa ·
-matplotlib · soundfile · FFmpeg
-
-## Como rodar
+- `exemplo_metricas_sinteticas.py`: calcula EER, sensibilidade,
+  especificidade e acurácia sobre pontuações inventadas, estima um
+  IC 95% por reamostragem de locutores sintéticos e lista os folds
+  de validação por locutor do piloto. Só precisa de numpy.
 
 ```bash
-pip install -r requirements.txt
-# FFmpeg precisa estar instalado e no PATH
-# Exemplo sintético (sem áudio, sem dado humano):
 python exemplos/exemplo_metricas_sinteticas.py
-
-# Pipeline com áudio local (nada disto entra no repositório):
-python src/01_automacao_piloto.py --entrada Dados_brutos --saida Resultados
-python src/02_preparar_dataset.py --origem Resultados --saida dataset_tcc
-python src/03_treinar_IA.py --dataset dataset_tcc --representacao mel
-python src/04_testar_compressao.py --modelo resnet18_piloto.pth \
-    --representacao mel --codec opus --bitrate 16k \
-    --arquivo-real Resultados/speaker_05/speaker_05_REAL_OPUS16k.ogg \
-    --arquivo-clonado Resultados/speaker_05/speaker_05_CLONADO_OPUS16k.ogg
 ```
 
-Os áudios de entrada ficam em `Dados_brutos/` (não versionado).
-Nomes esperados, com IDs neutros: `speaker_01_real.*` e
-`speaker_01_clonado.*` (a extensão de origem é detectada
-automaticamente; o piloto original misturava `.mp4`, `.ogg` e `.mp3`).
-
-Todos os parâmetros estão em `python <script> --help`. Nenhum
-script roda só por ser importado: todos têm `if __name__ == "__main__"`.
-
-Os 5 folds estão em `utils/listar_folds.py`; cada fold define os locutores
-de treino e validação dos passos 2 e 3 (`--treino` e `--val`).
-
-## Testes
-
-```bash
-python -m pytest tests/ -q
-# ou, sem pytest instalado:
-python tests/test_smoke.py
-```
-
-O teste smoke não precisa de áudio real nem de GPU: ele verifica
-compilação, parâmetros do formal, EER e métricas sobre dados
-sintéticos, ausência de identificadores e de valores fixos de
-desempenho, e as funções puras de `src/common.py`.
-
-## Licença
-
-MIT (em `LICENSE`). A licença cobre código e documentação, não dados
-de voz nem modelos treinados com voz de participantes.
-
-## Autor
-
-Murilo Pereira - João Pessoa, PB - UEPB Ciência de Dados
+Nenhum exemplo desta pasta usa voz real, espectrograma de voz real
+ou resultado medido nas vozes do piloto. O repositório é publicado
+como código apenas, e resultados com participantes só entram depois
+da confirmação escrita da orientadora (conforme o README principal).

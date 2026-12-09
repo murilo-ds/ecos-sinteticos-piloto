@@ -16,7 +16,7 @@ Alinhado ao projeto formal (seções 8.8 e 8.11):
   há um único fold de piloto, então a diferença é descritiva.
 - O IC 95% por reamostragem de locutores não é estimado neste
   passo: o teste do piloto tem 1 locutor, e o formal usa 20
-  locutores por capital. Ver `common.bootstrap_ic_eer` e
+  locutores por capital. Em `common.bootstrap_ic_eer` e
   ALINHAMENTO.md.
 
 O modelo avaliado (.pth) foi treinado com vozes: é local, fora do

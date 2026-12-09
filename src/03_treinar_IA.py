@@ -8,12 +8,12 @@ Alinhado ao projeto formal (seção 8.10):
 - AdamW lr 1e-4, weight decay 1e-4, lote 16, até 50 épocas,
   early stopping com paciência de 7 épocas na perda de validação.
 - Seed registrada (padrão 42); versões e configurações efetivas
-  vão para o JSON de métricas.
+  ficam no JSON de métricas.
 - Métrica primária: EER na validação, além de acurácia,
   sensibilidade e especificidade. A EER aqui é por janela: os
   nomes de arquivo do piloto não carregam ID de frase, então a
   agregação por frase do formal (média das janelas da mesma
-  frase) não pode ser aplicada neste piloto; ver ALINHAMENTO.md.
+  frase) não pode ser aplicada neste piloto; conforme ALINHAMENTO.md.
 
 Neste piloto, o conjunto de validação serve tanto para o early
 stopping quanto para a escolha do limiar. No formal, validação
