@@ -17,15 +17,15 @@ sintéticos inventados.
 
 - É um pré-teste técnico com **5 vozes**, feito antes da coleta formal.
   Treino: 4 vozes. Validação: 1 voz inédita (ou 5 folds
-  leave-one-speaker-out, ver `utils/listar_folds.py`).
+  leave-one-speaker-out, listados em `utils/listar_folds.py`).
 - **Não é** o corpus Nordeste-Spoof do projeto formal (40 participantes,
   20 de Recife e 20 de João Pessoa, 20 frases por participante).
 - **Não é** o estudo formal: só usa síntese ElevenLabs (o projeto formal
   prevê ElevenLabs Eleven v4 **e** Coqui TTS/XTTS, e este piloto não
   tem dado Coqui); usa espectrogramas Mel **e** CQT, simula compressão
   Opus **e** AAC a 16, 32 e 64 kbps, janelas de 4 s, EER como métrica
-  primária, AdamW lr 1e-4 com early stopping. Ver `ALINHAMENTO.md`
-  para a comparação completa com o projeto formal.
+  primária, AdamW lr 1e-4 com early stopping. A comparação completa com o
+  projeto formal está em `ALINHAMENTO.md`.
 - A compressão aqui é uma **simulação com codecs via FFmpeg**. Não é
   o fluxo real de nenhum aplicativo de mensagens. O projeto formal diz o mesmo:
   a simulação não equivale à reprodução integral do fluxo de
@@ -131,8 +131,8 @@ automaticamente; o piloto original misturava `.mp4`, `.ogg` e `.mp3`).
 Todos os parâmetros estão em `python <script> --help`. Nenhum
 script roda só por ser importado: todos têm `if __name__ == "__main__"`.
 
-Os 5 folds estão em `utils/listar_folds.py`; os locutores de cada fold
-vão para os passos 2 e 3 com `--treino` e `--val`.
+Os 5 folds estão em `utils/listar_folds.py`; cada fold define os locutores
+de treino e validação dos passos 2 e 3 (`--treino` e `--val`).
 
 ## Testes
 

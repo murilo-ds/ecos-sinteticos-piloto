@@ -145,8 +145,8 @@ def montar_comando_aac(entrada, saida, bitrate="16k"):
     o codificador AAC de melhor qualidade disponível no ambiente
     (libfdk_aac, quando habilitado) ou o registro explícito da
     limitação do codificador nativo, sobretudo a 16 kbps. Com
-    libfdk_aac habilitado no ambiente, o codificador a usar é
-    "libfdk_aac"; o formal pede que essa troca seja registrada.
+    libfdk_aac habilitado no ambiente, o formal indica o codificador
+    "libfdk_aac" e pede que essa troca seja registrada.
     """
     return ["ffmpeg", "-i", entrada, "-ac", "1", "-c:a", "aac",
             "-b:a", bitrate, saida, "-y"]

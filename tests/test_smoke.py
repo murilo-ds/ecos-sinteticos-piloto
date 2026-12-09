@@ -20,10 +20,9 @@ sys.path.insert(0, str(REPO / "src"))
 import common  # noqa: E402
 import numpy as np  # noqa: E402
 
-# O que não pode aparecer em nenhum arquivo .py do repositório.
-# Os padrões são montados por regex / concatenação de propósito: os
-# códigos antigos de participante não são armazenados nem neste
-# arquivo de teste, só o padrão que os detecta.
+# Padrões proibidos em arquivos .py do repositório.
+# Os padrões são montados por regex / concatenação, para não armazenar
+# os códigos antigos nem neste arquivo de teste: só o padrão que os detecta.
 # - "voz" + dois dígitos (+ sufixo de iniciais) : código antigo
 # - nome de variável de baseline fixa + valor fixo de desempenho
 # - nome de aplicativo de mensagens / sufixo WPP (equivalência falsa)

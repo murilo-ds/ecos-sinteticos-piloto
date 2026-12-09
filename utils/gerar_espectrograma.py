@@ -7,7 +7,7 @@ Parâmetros do projeto formal: Mel n_fft 512, 80 bandas, até 8 kHz;
 CQT fmin 65,4 Hz, 24 bins/oitava, 166 bins.
 
 A imagem gerada deriva de voz quando a entrada é voz, e é uma
-representação potencialmente reidentificável: uso local apenas.
+representação potencialmente reidentificável: gerada só localmente.
 Espectrogramas de voz real ficam fora do versionamento (o `.gitignore`
 bloqueia `*.png`). Exemplos na documentação usam dado
 sintético/genérico, nunca voz real.
@@ -54,7 +54,7 @@ def main():
     plt.title("Espectrograma %s" % args.representacao.upper())
     plt.tight_layout()
     plt.savefig(args.saida)
-    print("Espectrograma salvo em %s (uso local apenas)" % args.saida)
+    print("Espectrograma salvo em %s (só local)" % args.saida)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ passagem. É uma simulação com codecs, não o fluxo real de nenhum
 aplicativo de mensagens. Para AAC, o formal pede o codificador de
 melhor qualidade disponível (libfdk_aac, quando habilitado) ou o
 registro explícito da limitação do codificador nativo; aqui usa-se
-o codificador nativo do FFmpeg (ver `common.montar_comando_aac`).
+o codificador nativo do FFmpeg (em `common.montar_comando_aac`).
 """
 
 import argparse

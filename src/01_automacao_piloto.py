@@ -5,7 +5,7 @@ Alinhado ao projeto formal (seções 8.8 e 8.9):
 - Decodificação, mono, WAV PCM 16 bits, reamostragem para 16 kHz.
 - Remoção de silêncio de início e fim por energia (aproximação
   local do VAD do formal; o VAD do protocolo exige parâmetros
-  registrados e revisão de amostra, ver README).
+  registrados e revisão de amostra, conforme o README).
 - Normalização de amplitude por regra fixa, sem saturação
   (pico 0,9), aplicada do mesmo jeito às duas classes.
 - Condições pareadas de compressão com FFmpeg, uma passagem:
@@ -18,7 +18,7 @@ Entrada: pasta com áudios de origem, um par por locutor, com IDs
 neutros: `<id>_real.*` e `<id>_clonado.*` (ex.: `speaker_01_real.mp4`).
 A extensão de origem é detectada automaticamente.
 
-Saída (local, NÃO versionada): por locutor, WAV 16 kHz real e
+Saída (local, fora do versionamento): por locutor, WAV 16 kHz real e
 clonado, versões com simulação de compressão e espectrogramas
 comparativos. Os espectrogramas derivam de voz real e são
 representações potencialmente reidentificáveis: material de
