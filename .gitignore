@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Áudio e dados de participantes - NUNCA versionar
+*.wav
+*.ogg
+*.mp3
+*.mp4
+*.m4a
+*.flac
+*.aac
+Dados_brutos/
+dataset_tcc/
+dataset_opus/
+dataset_compressao/
+dataset_whatsapp/
+Resultados/
+Resultados_*/
+resultados/
+*.pth
+*.pt
+*.onnx
+*.ckpt
+
+# Espectrogramas e figuras geradas (representações potencialmente
+# reidentificáveis - não publicar sem autorização específica)
+*.png
+*.jpg
+*.jpeg
+docs/*.png
+docs/*.jpg
+
+# Resultados e métricas locais (gerar de novo a cada execução;
+# só publicar agregados não identificáveis após revisão)
+metricas_*.json
+resultados_*.json
+
+# Chaves e credenciais
+.env
+*.key
+*.pem
+
+# Sistema
+desktop.ini
+.DS_Store
+.ipynb_checkpoints/
