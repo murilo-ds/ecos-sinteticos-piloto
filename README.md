@@ -99,7 +99,7 @@ sintéticos inventados.
    medido (`--referencia-json`).
 
 Scripts auxiliares em `utils/` (conversão, espectrograma Mel/CQT,
- simulação de compressão, checagem do PyTorch, listagem dos folds
+simulação de compressão, checagem do PyTorch, listagem dos folds
 por locutor). Exemplos sintéticos em `exemplos/` (sem áudio).
 
 ## Stack
@@ -153,8 +153,7 @@ desempenho, e as funções puras de `src/common.py`.
 ## Licença
 
 MIT (ver `LICENSE`). A licença cobre código e documentação, não dados
-de voz nem modelos treinados com voz de participantes. O arquivo é
-um rascunho e a confirmação da licença ainda está pendente.
+de voz nem modelos treinados com voz de participantes.
 
 ## Autor
 
