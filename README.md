@@ -1,14 +1,13 @@
 # Ecos Sintéticos - piloto (pré-teste) de detecção de voz clonada
 
-Pré-teste técnico do TCC "Ecos Sintéticos", de Murilo Pereira
-(UEPB, Ciência de Dados, Campus V, João Pessoa), sob orientação de
-Regina Alice Rodrigues Araújo Costa. Nome do repositório:
-**ecos-sinteticos-piloto**.
+Pré-teste técnico do meu TCC "Ecos Sintéticos". Sou Murilo Pereira,
+estudo Ciência de Dados na UEPB, Campus V, João Pessoa, e faço este
+trabalho sob orientação de Regina Alice Rodrigues Araújo Costa.
 
-Este repositório é publicado como **código apenas**: contém somente
-código e documentação. Não contém áudio, voz, clones, espectrogramas
-de participantes, dados de participantes, modelo treinado (`.pth`)
-nem nenhum número medido nas vozes do piloto.
+Publico aqui **código apenas**: somente código e documentação. Não
+publico áudio, voz, clones, espectrogramas de participantes, dados
+de participantes, modelo treinado (`.pth`) nem nenhum número medido
+nas vozes do piloto.
 **Não há resultado validado neste repositório.** O exemplo que roda sem áudio
 (`exemplos/exemplo_metricas_sinteticas.py`) usa só números
 sintéticos inventados.
@@ -44,13 +43,13 @@ sintéticos inventados.
   para análise e parecer ético, e ainda não há aprovação final.
   Coleta remota não dispensa o CEP: pesquisa com seres humanos não
   fica isenta de avaliação ética só por ser feita à distância.
-- Sobre as 5 vozes do piloto, o autor informa que os participantes
-  assinaram um TCLE (Termo de Consentimento Livre e Esclarecido)
-  para participar desta pesquisa piloto e que ele tem autorização
-  para usar essas cinco vozes. O TCLE **não substitui** a aprovação
-  do CEP, e o consentimento para participar não é, por si só,
-  autorização para publicar resultados. Por isso, este repositório
-  publica código apenas, sem nenhum resultado das 5 vozes.
+- Os participantes das 5 vozes do piloto assinaram um TCLE (Termo
+  de Consentimento Livre e Esclarecido) para participar desta
+  pesquisa piloto, e tenho autorização para usar essas cinco vozes.
+  O TCLE **não substitui** a aprovação do CEP, e o consentimento
+  para participar não é, por si só, autorização para publicar
+  resultados. Por isso, publico aqui código apenas, sem nenhum
+  resultado das 5 vozes.
 - Duas vias, sem misturar:
   - (a) **Código apenas (este repositório):** não envolve dado de
     participante nem resultado medido neles, então a publicação do
@@ -65,12 +64,12 @@ sintéticos inventados.
 - Os dados ficam sob responsabilidade da pesquisadora por, no mínimo,
   cinco anos após o término do estudo.
 - Os códigos de participante do piloto original pareciam conter iniciais
-  e foram substituídos por IDs neutros (`speaker_01` a `speaker_05`).
+  e substituí todos por IDs neutros (`speaker_01` a `speaker_05`).
   Arquivos, pastas e resultados usam só esses IDs, sem nomes,
   iniciais, cidade ou qualquer outro identificador.
-- Áudio e modelo treinado não entram neste repositório. Resultado só
-  entra após confirmação escrita da orientadora sobre o que pode ser
-  divulgado.
+- Áudio e modelo treinado não entram neste repositório. Só incluo
+  resultado após confirmação escrita da orientadora sobre o que pode
+  ser divulgado.
 
 ## Pipeline do piloto
 

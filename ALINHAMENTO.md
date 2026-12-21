@@ -1,26 +1,22 @@
-# Ecos Sintéticos - piloto alinhado ao projeto formal
+# Ecos Sintéticos - piloto e projeto formal
 
-Comparação ponto a ponto entre o pré-teste piloto (este repositório,
-versão alinhada, nome decidido: `ecos-sinteticos-piloto`) e o projeto
-formal "Ecos Sintéticos: Análise Espectral Forense de Deepfakes de
-Áudio e a Robustez em Variantes Prosódicas Regionais"
-(P_Pesquisa_-_Murilo___1.docx, submetido ao CEP/UEPB).
+Comparo ponto a ponto meu pré-teste piloto, que está neste
+repositório, com meu projeto formal "Ecos Sintéticos: Análise
+Espectral Forense de Deepfakes de Áudio e a Robustez em Variantes
+Prosódicas Regionais", que submeti ao CEP/UEPB.
 
-Fonte das afirmações sobre o projeto formal: o próprio documento do
-projeto (resumo e seções 6, 8.1 a 8.12). Fonte das afirmações sobre o
-piloto: os 14 arquivos do zip `ecos-sinteticos-deteccao-deepfake-voz.zip`
-(README, requirements, .gitignore, CURRICULO.md, 4 scripts em `src/`
-e 6 em `utils/`). Nenhum áudio, modelo ou arquivo de resultados veio
-no zip, então contagens de amostras e durações do piloto não puderam
-ser verificadas e não são afirmadas aqui. A versão limpa anterior
-ficou preservada em `../ecos-sinteticos/`; esta pasta é a versão
-alinhada.
+Para o projeto formal, sigo o documento do projeto, resumo e seções
+6 e 8.1 a 8.12. Para o piloto, sigo os 14 arquivos com que comecei
+este trabalho: README, requirements, .gitignore, CURRICULO.md, 4
+scripts em `src/` e 6 em `utils/`. Nenhum áudio, modelo ou arquivo
+de resultados faz parte desse material, então não afirmo aqui
+contagens de amostras nem durações do piloto.
 
 ## Tabela
 
-| Aspecto | Projeto formal | Piloto (original) | Piloto (alinhado, esta versão) |
+| Aspecto | Projeto formal | Piloto (original) | Piloto (este repositório) |
 |---|---|---|---|
-| Natureza | Pesquisa piloto, exploratória, com 40 participantes | Pré-teste técnico com 5 vozes, antes da coleta formal | Idem, rotulado como pré-teste no README |
+| Natureza | Pesquisa piloto, exploratória, com 40 participantes | Pré-teste técnico com 5 vozes, antes da coleta formal | Idem; deixo isso explícito no README |
 | Amostra | 40 participantes: 20 Recife + 20 João Pessoa, 10 mulheres e 10 homens por capital (autodeclaração), adultos nativos que viveram predominantemente na capital até os 15 anos | 5 vozes, sem registro de cidade, gênero, idade ou critério de inclusão nos arquivos; nomes de arquivo com sufixo de estado e códigos que parecem iniciais | 5 vozes, IDs neutros `speaker_01` a `speaker_05`; sem cidade, gênero ou iniciais nos arquivos. Continua divergente por ser piloto: não é o corpus de 40 |
 | Material lido | Exatamente 20 frases curtas por participante, ~3 min, smartphone | Não registrado nos arquivos: número de frases e duração desconhecidos | Não registrado nos arquivos do piloto. |
 | Síntese | ElevenLabs Eleven v4 **e** Coqui TTS/XTTS, zero-shot, sem treinar gerador individual do zero; 2 versões sintéticas por frase válida | Só ElevenLabs (arquivos com sufixo de IA; README original citava só ElevenLabs) | Só ElevenLabs; limitação declarada. O código aceita `--gerador coqui` no passo 2 para o estudo formal, mas não há dado Coqui no piloto |
@@ -33,11 +29,11 @@ alinhada.
 | Métrica primária | Diferença de EER entre áudio sem degradação adicional e áudio comprimido, por fold; IC 95% por reamostragem de locutores (1.000 reamostragens, seed registrada); sensibilidade, especificidade e acurácia como secundárias; limiar definido na validação e fixado antes do teste | Acurácia simples; valor fixo no código, sem arquivo de resultados, sem EER, sem IC, sem matriz de confusão, sem contagem de amostras | EER como métrica primária (implementada em `common.calcular_eer`), com sensibilidade, especificidade, acurácia e confusão. Valor fixo removido: tudo é medido e registrado em JSON local a cada execução. O passo 4 compara com a referência só com JSON medido e registra a diferença de EER. Limitação: neste piloto o conjunto de validação serve ao mesmo tempo para early stopping e para o limiar; no formal, validação e teste são separados |
 | IC 95% | Reamostragem de locutores sobre pontuações fora da amostra reunidas por grupo regional (20 locutores por capital), 1.000 reamostragens, seed registrada | Não existia | Função `common.bootstrap_ic_eer` implementada e testada com dados sintéticos. **Não** é estimada no passo 4: o teste do piloto tem 1 locutor, e com 5 vozes o intervalo seria instável. O campo `ic95_eer` do JSON de resultado fica nulo, com o motivo registrado |
 | Avaliação cruzada/externa | Treino numa capital e teste na outra; teste fora do domínio na base pública FakeBrAccent | Não existia | Não implementada: o piloto não registra cidade por voz e não tem base externa. Divergência documentada. |
-| Ética/CEP | Só começa após aprovação final do CEP/UEPB e autorizações institucionais; recrutamento só após o parecer do CEP (previsão jan-mar/2027); testes técnicos prévios só com material que não pertença a participantes, com origem e autorização compatíveis | Não há, nos 14 arquivos, registro de aprovação do CEP, de consentimento, nem da origem/autorização das 5 vozes | Registrado como afirmação do autor (09/12/2026): os participantes do piloto assinaram TCLE e ele tem autorização para usar as 5 vozes; o pré-projeto já foi submetido ao CEP/UEPB e aguarda parecer. O TCLE não substitui a aprovação do CEP e a coleta remota não dispensa o CEP. Publicação em duas vias (abaixo) |
-| Privacidade | Áudios e clones não publicados para download livre; voz permite reidentificação; dados sob responsabilidade da orientadora por no mínimo 5 anos; compartilhamento público limitado a métodos, código e resultados não identificáveis | `.gitignore` já excluía `Dados_brutos/`, `*.wav`, `*.ogg`, `*.mp3`, `*.pth` e pastas de dataset; mas os códigos de voz pareciam iniciais e o `CURRICULO.md` sugeria subir espectrogramas para `docs/` | `.gitignore` ampliado (áudio, modelos, datasets, resultados, espectrogramas, chaves); IDs neutros; `CURRICULO.md` não incluído; espectrogramas não são publicados; nenhum número medido nas vozes entra no repositório |
+| Ética/CEP | Só começa após aprovação final do CEP/UEPB e autorizações institucionais; recrutamento só após o parecer do CEP (previsão jan-mar/2027); testes técnicos prévios só com material que não pertença a participantes, com origem e autorização compatíveis | Não há, nos 14 arquivos, registro de aprovação do CEP, de consentimento, nem da origem/autorização das 5 vozes | Os participantes do piloto assinaram TCLE e tenho autorização para usar as 5 vozes; já submeti o pré-projeto ao CEP/UEPB e aguardo parecer (registro de 09/12/2026). O TCLE não substitui a aprovação do CEP e a coleta remota não dispensa o CEP. Publicação em duas vias (abaixo) |
+| Privacidade | Áudios e clones não publicados para download livre; voz permite reidentificação; dados sob responsabilidade da orientadora por no mínimo 5 anos; compartilhamento público limitado a métodos, código e resultados não identificáveis | `.gitignore` já excluía `Dados_brutos/`, `*.wav`, `*.ogg`, `*.mp3`, `*.pth` e pastas de dataset; mas os códigos de voz pareciam iniciais e o `CURRICULO.md` sugeria subir espectrogramas para `docs/` | Ampliei o `.gitignore` (áudio, modelos, datasets, resultados, espectrogramas, chaves); uso IDs neutros; não incluí o `CURRICULO.md`; não publico espectrogramas nem nenhum número medido nas vozes |
 | Reprodutibilidade | Registro de versões, seeds e configurações efetivas | requirements sem versão; scripts sem `main` guard rodando na importação; caminhos e nomes fixos; sem testes; sem contagem de amostras | requirements com versões mínimas; `main` guard e `argparse` em todos os scripts; seed registrada; `dataset_info.json` local; teste smoke sem áudio real; exemplo sintético que roda |
 
-## O que foi alinhado nesta versão
+## O que alinhei ao projeto formal
 
 - Mel **e** CQT com os parâmetros exatos do formal (n_fft 512, 80 bandas,
   até 8 kHz; CQT fmin 65,4 Hz, 24 bins/oitava, 166 bins).
@@ -47,7 +43,7 @@ alinhada.
 - BCEWithLogitsLoss, AdamW lr 1e-4, weight decay 1e-4, lote 16, até
   50 épocas, early stopping com paciência de 7 épocas.
 - EER como métrica primária, com sensibilidade, especificidade,
-  acurácia e matriz de confusão; valor fixo de desempenho removido.
+  acurácia e matriz de confusão, sem valor fixo de desempenho.
 - Validação por locutor em 5 folds (leave-one-speaker-out, adaptado
   para 5 vozes) e função de IC 95% por reamostragem de locutores.
 - Normalização de amplitude por regra fixa e remoção de silêncio de
@@ -58,7 +54,7 @@ alinhada.
 ## O que continua divergente e porquê
 
 1. **Amostra de 5 vozes, não 40.** É piloto, não o corpus
-   Nordeste-Spoof. Não há como alinhar sem coletar o estudo formal.
+   Nordeste-Spoof. Não consigo alinhar isso sem coletar o estudo formal.
 2. **Só ElevenLabs, sem Coqui.** Não há dado Coqui no piloto; inventar
    dado sintético seria fabricar resultado. O código aceita o gerador
    Coqui como parâmetro para o formal.
@@ -69,40 +65,39 @@ alinhada.
    há conjuntos separados de validação e teste. No piloto, com 5
    vozes, separar os dois esvaziaria o treino.
 5. **Sem baselines LFCC+GMM/SVM e sem ResNet sem pré-treino.** Fora do
-   escopo deste alinhamento; ficam para o estudo formal.
+   escopo do piloto; ficam para o estudo formal.
 6. **Sem avaliação cruzada entre capitais e sem FakeBrAccent.** O
    piloto não registra cidade por voz e não tem base externa.
 7. **VAD aproximado por energia, sem revisão de amostra registrada.**
    O VAD do protocolo exige parâmetros registrados e revisão.
 8. **AAC com codificador nativo do FFmpeg.** O formal prefere
-   libfdk_aac quando habilitado; a limitação está registrada no código.
+   libfdk_aac quando habilitado; registro a limitação no código.
 9. **IC 95% implementado, mas não reportado no piloto.** Com 1 locutor
    no teste e 5 vozes no total, o intervalo seria instável.
 
-## Excluído por regra de privacidade (reforço de 09/12/2026)
+## O que fica fora por privacidade
 
-Regra do autor: nenhum dado biométrico e nada pessoal das vozes vai
-para o GitHub; só código, métodos e resultados não identificáveis.
-Aplicado nesta versão alinhada; verificado por
-`tests/test_smoke.py` e por busca em todos os arquivos:
+Minha regra: nenhum dado biométrico e nada pessoal das vozes vai
+para o GitHub; só publico código, métodos e resultados não
+identificáveis. O teste em `tests/test_smoke.py` confere isso:
 
 - **Áudio:** nenhum arquivo `.wav`, `.ogg`, `.mp3`, `.mp4`, `.m4a`,
-  `.flac` ou `.aac` no repositório (o zip original também não trazia
-  nenhum; os áudios ficam em `Dados_brutos/`, fora do versionamento).
+  `.flac` ou `.aac` no repositório; os áudios ficam em
+  `Dados_brutos/`, fora do versionamento.
 - **Clones e modelos treinados:** nenhum `.pth`/`.pt`/`.onnx`; o
   modelo do passo 3 é local e não versionado.
 - **Espectrogramas de voz real:** nenhuma imagem `.png`/`.jpg` no
   repositório. Os scripts geram espectrogramas só localmente e o
   `.gitignore` bloqueia `*.png`/`*.jpg`. O `CURRICULO.md` original,
-  que sugeria subir espectrogramas para `docs/`, foi excluído.
+  que sugeria subir espectrogramas para `docs/`, não incluí.
 - **Nomes, iniciais e códigos identificadores:** os códigos de
-  participante do piloto original (que pareciam conter iniciais e
-  traziam sufixo de estado) foram removidos de código, documentação
-  e nomes de arquivo, e substituídos por `speaker_01` a `speaker_05`.
-  Nenhum nome de participante, e-mail, telefone ou metadado pessoal
-  consta no repositório; só constam os nomes do autor e da orientadora,
-  já públicos no projeto formal.
-- **Números medidos nas 5 vozes:** nenhum. Não há acurácia, EER,
+  participante do piloto original, que pareciam conter iniciais e
+  traziam sufixo de estado, tirei de código, documentação e nomes de
+  arquivo e substituí por `speaker_01` a `speaker_05`. Nenhum nome
+  de participante, e-mail, telefone ou metadado pessoal consta no
+  repositório; só constam meu nome e o da orientadora, já públicos
+  no projeto formal.
+- **Números medidos nas 5 vozes:** nenhum. Não publico acurácia, EER,
   matriz de confusão ou contagem de amostras das vozes do piloto em
   nenhum arquivo do repositório. Os scripts medem esses valores
   localmente a cada execução e os salvam em JSONs bloqueados pelo
@@ -111,30 +106,30 @@ Aplicado nesta versão alinhada; verificado por
 - **Exemplos dependentes de voz real:** nenhum. O teste smoke usa
   só contagens e pontuações sintéticas/genéricas, sem áudio.
 
-O que os scripts ainda fazem localmente (fora do GitHub): processam
-voz real quando o usuário aponta `--entrada` para a pasta local.
-Isso é o objeto do piloto, não dado publicado. A guarda é o
-`.gitignore` + o aviso no README + o teste smoke. O repositório publicado foi verificado em 09/12/2026: 18 arquivos, só código e documentação.
+Localmente, fora do GitHub, os scripts processam voz real quando
+aponto `--entrada` para a pasta local. Isso é o objeto do piloto,
+não dado publicado. A guarda é o `.gitignore`, o aviso no README e
+o teste smoke. Este repositório tem só código e documentação.
 
 ## Duas vias de publicação (sem misturar)
 
 - **(a) Código apenas (este repositório):** não envolve dado de
   participante nem resultado medido neles, então a publicação do
   código como software não depende de autorização do CEP. É a via
-  preparada aqui.
+  deste repositório.
 - **(b) Resultados com as 5 vozes:** acurácia, EER, espectrogramas
   ou qualquer número derivado das vozes do piloto só entram no
   repositório ou em qualquer divulgação após confirmação escrita
   da orientadora Regina Alice Rodrigues Araújo Costa e, se for o
-  caso, do CEP. O autor informa que os participantes assinaram
-  TCLE e que ele tem autorização para usar as 5 vozes; o TCLE
-  não substitui a aprovação do CEP, e a coleta remota não dispensa
-  o CEP. Em dúvida, a via (b) fica bloqueada.
+  caso, do CEP. Os participantes assinaram TCLE e tenho
+  autorização para usar as 5 vozes; o TCLE não substitui a
+  aprovação do CEP, e a coleta remota não dispensa o CEP. Em
+  dúvida, deixo a via (b) bloqueada.
 
 ## Itens em aberto
 
 1. **Confirmação escrita da orientadora.** Necessária para a via (b). A via (a) não depende dela.
-2. **Licença MIT.** Confirmada pelo Murilo em 09/12/2026: MIT para código e documentação apenas, não dados de voz.
-3. **IDs neutros.** `speaker_01` a `speaker_05` substituem os códigos originais. Não foi verificado se materiais externos (pastas locais, anotações) ainda usam os códigos antigos.
-4. **Divergências restantes** (lista acima, itens 1 a 9): a decisão entre manter o piloto como está ou continuar aproximando-o (por exemplo, implementar os baselines) está em aberto.
-5. **Publicação da via (a).** Publicada em 09/12/2026, após revisão do Murilo: repositório público murilo-ds/ecos-sinteticos-piloto, código apenas, 18 arquivos, sem dados de participantes.
+2. **Licença MIT.** Escolhi a MIT em 09/12/2026, para código e documentação apenas, não dados de voz.
+3. **IDs neutros.** `speaker_01` a `speaker_05` substituem os códigos originais. Ainda não verifiquei se meus materiais externos, pastas locais e anotações, ainda usam os códigos antigos.
+4. **Divergências restantes** (lista acima, itens 1 a 9): ainda não decidi entre manter o piloto como está ou continuar aproximando-o do formal, por exemplo implementando os baselines.
+5. **Publicação da via (a).** Publiquei em 09/12/2026 o repositório público murilo-ds/ecos-sinteticos-piloto, código apenas, 18 arquivos, sem dados de participantes.
