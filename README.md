@@ -2,7 +2,7 @@
 
 Pré-teste técnico do meu TCC "Ecos Sintéticos". Sou Murilo Pereira,
 estudo Ciência de Dados na UEPB, Campus V, João Pessoa, e faço este
-trabalho sob orientação de Regina Alice Rodrigues Araújo Costa.
+trabalho sob orientação da minha orientadora.
 
 Publico aqui **código apenas**: somente código e documentação. Não
 publico áudio, voz, clones, espectrogramas de participantes, dados
@@ -12,23 +12,22 @@ nas vozes do piloto.
 (`exemplos/exemplo_metricas_sinteticas.py`) usa só números
 sintéticos inventados.
 
-## O que este piloto é - e o que não é
+## O piloto
 
 - É um pré-teste técnico com **5 vozes**, feito antes da coleta formal.
   Treino: 4 vozes. Validação: 1 voz inédita (ou 5 folds
   leave-one-speaker-out, listados em `utils/listar_folds.py`).
-- **Não é** o corpus Nordeste-Spoof do projeto formal (40 participantes,
+- O corpus Nordeste-Spoof do projeto formal é outro: 40 participantes,
   20 de Recife e 20 de João Pessoa, 20 frases por participante).
-- **Não é** o estudo formal: só usa síntese ElevenLabs (o projeto formal
+- Síntese só com ElevenLabs (o projeto formal
   prevê ElevenLabs Eleven v4 **e** Coqui TTS/XTTS, e este piloto não
   tem dado Coqui); usa espectrogramas Mel **e** CQT, simula compressão
   Opus **e** AAC a 16, 32 e 64 kbps, janelas de 4 s, EER como métrica
   primária, AdamW lr 1e-4 com early stopping. A comparação completa com o
   projeto formal está em `ALINHAMENTO.md`.
-- A compressão aqui é uma **simulação com codecs via FFmpeg**. Não é
-  o fluxo real de nenhum aplicativo de mensagens. O projeto formal diz o mesmo:
-  a simulação não equivale à reprodução integral do fluxo de
-  qualquer aplicativo.
+- A compressão aqui é uma **simulação com codecs via FFmpeg**,
+  uma passagem. Não reproduz o fluxo real de um aplicativo de
+  mensagens, e o projeto formal registra o mesmo limite.
 - A métrica primária é a EER (Equal Error Rate), com a classe positiva
   sendo a fala sintética, além de acurácia, sensibilidade,
   especificidade e matriz de confusão. A EER do piloto é por janela:
@@ -56,20 +55,16 @@ sintéticos inventados.
     código como software não depende de autorização do CEP.
   - (b) **Resultados com as 5 vozes:** só entram no repositório ou
     em qualquer divulgação após confirmação escrita da orientadora
-    Regina Alice Rodrigues Araújo Costa e, se for o caso, do CEP.
+    minha orientadora e, se for o caso, do CEP.
     Em dúvida, a via (b) fica bloqueada.
 - Voz permite reidentificação. Por isso, áudios reais e sintéticos,
   clones, perfis de clonagem e representações potencialmente
   reidentificáveis **não são publicados para download livre**.
 - Os dados ficam sob responsabilidade da pesquisadora por, no mínimo,
   cinco anos após o término do estudo.
-- Os códigos de participante do piloto original pareciam conter iniciais
-  e substituí todos por IDs neutros (`speaker_01` a `speaker_05`).
-  Arquivos, pastas e resultados usam só esses IDs, sem nomes,
+- Uso IDs neutros (`speaker_01` a `speaker_05`). Arquivos, pastas
+  e resultados usam só esses IDs, sem nomes,
   iniciais, cidade ou qualquer outro identificador.
-- Áudio e modelo treinado não entram neste repositório. Só incluo
-  resultado após confirmação escrita da orientadora sobre o que pode
-  ser divulgado.
 
 ## Pipeline do piloto
 
@@ -125,7 +120,7 @@ python src/04_testar_compressao.py --modelo resnet18_piloto.pth \
 Os áudios de entrada ficam em `Dados_brutos/` (não versionado).
 Nomes esperados, com IDs neutros: `speaker_01_real.*` e
 `speaker_01_clonado.*` (a extensão de origem é detectada
-automaticamente; o piloto original misturava `.mp4`, `.ogg` e `.mp3`).
+automaticamente).
 
 Todos os parâmetros estão em `python <script> --help`. Nenhum
 script roda só por ser importado: todos têm `if __name__ == "__main__"`.
