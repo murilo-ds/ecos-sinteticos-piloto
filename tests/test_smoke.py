@@ -22,11 +22,11 @@ import numpy as np  # noqa: E402
 
 # Padrões proibidos em arquivos .py do repositório.
 # Os padrões são montados por regex / concatenação, para não armazenar
-# os códigos antigos nem neste arquivo de teste: só o padrão que os detecta.
+# Padrões que não uso nos arquivos .py deste repositório.
 # - "voz" + dois dígitos (+ sufixo de iniciais) : código antigo
 # - nome de variável de baseline fixa + valor fixo de desempenho
 # - nome de aplicativo de mensagens / sufixo WPP (equivalência falsa)
-# - perda e constantes do piloto original, substituídas pelo formal
+# - perda e constantes do projeto formal
 PADROES_PROIBIDOS_PY = [
     re.compile(r"voz\d{2}"),
     re.compile("BASELINE" + "_WAV"),
