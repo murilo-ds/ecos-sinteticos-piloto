@@ -40,7 +40,7 @@ sintéticos inventados.
 ## Ética e privacidade
 
 - O estudo formal só começa após parecer final do CEP/UEPB (Comitê
-  de Ética em Pesquisa). O pré-projeto já foi submetido ao CEP/UEPB
+  de Ética em Pesquisa). O projeto já foi submetido ao CEP/UEPB
   para análise e parecer ético, e ainda não há aprovação final.
   Coleta remota não dispensa o CEP: pesquisa com seres humanos não
   fica isenta de avaliação ética só por ser feita à distância.
