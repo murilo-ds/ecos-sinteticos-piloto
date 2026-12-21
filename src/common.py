@@ -3,8 +3,7 @@
 Ficam aqui para poderem ser testadas sem áudio, sem GPU e sem
 instalar torch/librosa. Nada neste módulo importa áudio nem modelo.
 
-Parâmetros alinhados ao projeto formal
-"P_Pesquisa_-_Murilo___1.docx" (seções 8.8 a 8.11):
+Parâmetros do meu projeto formal, seções 8.8 a 8.11:
 
 - Mel: STFT Hann 25 ms (400 amostras a 16 kHz), salto 10 ms,
   n_fft 512, 80 bandas, limite superior 8 kHz.
@@ -27,8 +26,7 @@ import re
 
 import numpy as np
 
-# IDs neutros do piloto. Os códigos originais pareciam conter
-# iniciais e foram removidos de todo o código.
+# IDs neutros do piloto, sem iniciais nem outro identificador.
 SPEAKERS_PILOTO = ["speaker_01", "speaker_02", "speaker_03",
                    "speaker_04", "speaker_05"]
 SPEAKERS_TREINO = SPEAKERS_PILOTO[:4]
@@ -36,7 +34,7 @@ SPEAKERS_VALIDACAO = SPEAKERS_PILOTO[4:]
 
 SR_PADRAO = 16000
 
-# --- Representações (projeto formal, seção 8.9) ---
+# Representações, projeto formal, seção 8.9
 N_FFT_FORMAL = 512
 WIN_LENGTH_FORMAL = 400  # janela Hann de 25 ms a 16 kHz
 HOP_LENGTH = 160  # salto de 10 ms a 16 kHz
@@ -46,18 +44,18 @@ FMIN_CQT = 65.41  # C2
 BINS_POR_OITAVA_CQT = 24
 N_BINS_CQT = 166  # maior valor com fmax < 8 kHz (conforme o teste smoke)
 
-# --- Segmentação (projeto formal, seção 8.8) ---
+# Segmentação, projeto formal, seção 8.8
 JANELA_SEGUNDOS_FORMAL = 4.0
 RESIDUO_MINIMO_SEGUNDOS = 1.0  # resíduos menores podem ser descartados
 
-# --- Compressão (projeto formal, seção 8.8) ---
+# Compressão, projeto formal, seção 8.8
 CODECS_FORMAL = ("opus", "aac")
 BITRATES_KBPS_FORMAL = ("16k", "32k", "64k")
 CONDICOES_COMPRESSAO = [(codec, bitrate)
                         for codec in CODECS_FORMAL
                         for bitrate in BITRATES_KBPS_FORMAL]
 
-# --- Treino (projeto formal, seção 8.10) ---
+# Treino, projeto formal, seção 8.10
 LR_FORMAL = 1e-4
 WEIGHT_DECAY_FORMAL = 1e-4
 EPOCAS_MAX_FORMAL = 50
