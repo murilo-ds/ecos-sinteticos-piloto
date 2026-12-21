@@ -1,6 +1,6 @@
 """Passo 4 do piloto: avaliar o modelo numa condição de compressão.
 
-Alinhado ao projeto formal (seções 8.8 e 8.11):
+Alinhei este passo ao meu projeto formal (seções 8.8 e 8.11):
 
 - Condição de compressão: um codec (Opus ou AAC) e um bitrate
   (16, 32 ou 64 kbps), com o arquivo comprimido gerado no passo 1.

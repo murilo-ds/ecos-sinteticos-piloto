@@ -1,6 +1,6 @@
 """Passo 2 do piloto: fatiar áudios em janelas e gerar espectrogramas.
 
-Alinhado ao projeto formal (seções 8.8 e 8.9):
+Alinhei este passo ao meu projeto formal (seções 8.8 e 8.9):
 
 - Janelas de 4 s, não sobrepostas (padrão). Trechos curtos recebem
   preenchimento uniforme; resíduos inferiores a 1 s são descartados

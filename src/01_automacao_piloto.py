@@ -1,6 +1,6 @@
 """Passo 1 do piloto: padronizar áudios e simular compressão.
 
-Alinhado ao projeto formal (seções 8.8 e 8.9):
+Alinhei este passo ao meu projeto formal (seções 8.8 e 8.9):
 
 - Decodificação, mono, WAV PCM 16 bits, reamostragem para 16 kHz.
 - Remoção de silêncio de início e fim por energia (aproximação

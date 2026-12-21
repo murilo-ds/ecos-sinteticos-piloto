@@ -1,6 +1,6 @@
 """Passo 3 do piloto: fine-tuning da ResNet-18 (real vs clonado).
 
-Alinhado ao projeto formal (seção 8.10):
+Alinhei este passo ao meu projeto formal (seção 8.10):
 
 - ResNet-18 pré-treinada no ImageNet, camada final substituída
   por uma saída binária (1 logit).
